@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRPDIA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+  <a class="brand" href="#" id="homeLink">TRPDIA<small>TRPG WIKIPIDIA</small></a>
+  <div class="header-actions"><button class="text-btn" id="aboutBtn">ABOUT</button><button class="text-btn" id="writeOpen">글쓰기 +</button><a class="login-btn" data-auth-action href="login.html">회원가입 / 로그인</a></div>
+</header>
+<div class="sticky-search" id="stickySearch">
+  <a class="brand" href="#" id="stickyHomeLink">TRPDIA<small>TRPG WIKIPIDIA</small></a>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="stickySearchInput" type="search" placeholder="시나리오를 검색해보세요" aria-label="검색">
+  </label>
+  <a class="login-btn" data-auth-action href="login.html">회원가입 / 로그인</a>
+</div>
+
+<main>
+  <section class="hero">
+    <a class="hero-logo" href="#" id="heroHomeLink" aria-label="TRPDIA 홈">TRPDIA<span>.</span></a>
+    <label class="search hero-search" id="heroSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="searchInput" type="search" placeholder="시나리오를 검색해보세요" aria-label="검색">
+      <span class="search-hint">ENTER ↵</span>
+    </label>
+  </section>
+  <section class="content-wrap">
+    <div class="toolbar"><span class="result-count" id="resultCount">ALL STORIES &nbsp; / &nbsp; 08</span><select class="sort" id="sortSelect" aria-label="정렬"><option value="latest">최신순</option><option value="popular">인기순</option></select></div>
+    <div class="main-layout">
+      <div>
+        <div class="grid" id="cardGrid"></div>
+        <nav class="pagination" id="pagination" aria-label="페이지 탐색"></nav>
+      </div>
+      <aside class="filters">
+        <div class="filter-head"><button class="filter-toggle" id="filterToggle" type="button" aria-controls="filterOptions" aria-expanded="false">필터 펼치기 +</button><button class="clear-filter" id="clearFilters">필터 초기화 ↗</button></div>
+        <div class="filter-content" id="filterOptions">
+        <div class="filter-group"><p class="filter-title">장르</p><div class="filter-options">
+          <button class="filter-option" data-filter="genre" data-value="a">a</button>
+          <button class="filter-option" data-filter="genre" data-value="b">b</button>
+          <button class="filter-option" data-filter="genre" data-value="c">c</button>
+          <button class="filter-option" data-filter="genre" data-value="d">d</button>
+          <button class="filter-option" data-filter="genre" data-value="e">e</button>
+          <button class="filter-option" data-filter="genre" data-value="f">f</button>
+        </div></div>
+        <div class="filter-group"><p class="filter-title">플레이 인원</p><div class="time-range-inputs">
+          <label class="time-bound"><input id="playersMin" type="number" min="1" max="8" step="1" value="1" aria-label="최소 플레이 인원">명 이상</label>
+          <span class="time-range-separator" aria-hidden="true">–</span>
+          <label class="time-bound"><input id="playersMax" type="number" min="1" max="8" step="1" value="8" aria-label="최대 플레이 인원">명 이하</label>
+        </div><p class="time-range-error" id="playersRangeError" aria-live="polite" hidden>1~8 범위의 정수로 입력하고, 이상 값은 이하 값보다 크지 않게 설정해주세요.</p></div>
+        <div class="filter-group"><p class="filter-title">플레이 시간</p><div class="time-range-inputs">
+          <label class="time-bound"><input id="timeMin" type="number" min="0" max="3" step="1" value="0" aria-label="최소 플레이 시간">시간 이상</label>
+          <span class="time-range-separator" aria-hidden="true">–</span>
+          <label class="time-bound"><input id="timeMax" type="number" min="0" max="3" step="1" value="3" aria-label="최대 플레이 시간">시간 이하</label>
+        </div><p class="time-range-error" id="timeRangeError" aria-live="polite" hidden>0~3 범위의 정수로 입력하고, 이상 값은 이하 값보다 크지 않게 설정해주세요.</p></div>
+        <div class="filter-group"><p class="filter-title">룰 및 시스템</p><div class="filter-options">
+          <button class="filter-option" data-filter="rules" data-value="ㄱ">ㄱ</button>
+          <button class="filter-option" data-filter="rules" data-value="ㄴ">ㄴ</button>
+          <button class="filter-option" data-filter="rules" data-value="ㄷ">ㄷ</button>
+          <button class="filter-option" data-filter="rules" data-value="ㄹ">ㄹ</button>
+          <button class="filter-option" data-filter="rules" data-value="ㅁ">ㅁ</button>
+          <button class="filter-option" data-filter="rules" data-value="ㅂ">ㅂ</button>
+        </div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><span>© 2026 INDEX ARCHIVE</span><span class="image-credit">햄스터 사진: <a href="https://commons.wikimedia.org/wiki/File:A_pet_hamster_named_Peach.jpg" target="_blank" rel="noopener noreferrer">TetraHydroCannabinol</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></span></footer>
+
+<section class="editor-backdrop" id="editorModal">
+  <div class="editor-shell">
+    <div class="detail-top"><button type="button" class="back" id="editorClose"><span>←</span> 목록으로 돌아가기</button><span class="detail-top-note">INDEX / NEW STORY</span></div>
+    <form class="editor" id="editorForm">
+      <div class="editor-layout">
+        <div class="editor-main">
+          <div class="editor-cover" id="editorCover"><span>대표 이미지 미리보기</span></div>
+          <div class="editor-field"><label for="postTitle">제목 *</label><input id="postTitle" required maxlength="60" placeholder="이야기의 제목을 입력해주세요"></div>
+          <div class="editor-field"><label for="postDesc">한 줄 소개 *</label><input id="postDesc" required maxlength="100" placeholder="목록에 표시될 짧은 소개"></div>
+          <div class="editor-field"><label for="postBody">본문 *</label><textarea id="postBody" required placeholder="이야기를 자유롭게 작성해주세요."></textarea></div>
+          <div class="editor-field"><label for="postImage">대표 이미지</label><input id="postImage" type="file" accept="image/*"><span class="helper">이미지는 이 브라우저에 임시 저장됩니다. 이미지 용량이 크면 저장에 실패할 수 있습니다.</span></div>
+        </div>
+        <aside class="editor-side">
+          <div class="side-title">SETTINGS</div>
+          <div class="editor-field"><label for="postGenre">장르</label><select id="postGenre"><option value="a">a</option><option value="b">b</option><option value="c">c</option><option value="d">d</option><option value="e">e</option><option value="f">f</option></select></div>
+          <div class="editor-field"><label for="postPlayers">플레이 인원 (명)</label><input id="postPlayers" type="number" min="1" max="8" value="2"></div>
+          <div class="editor-field"><label for="postTime">플레이 시간 (시간)</label><input id="postTime" type="number" min="0.5" max="3" step="0.5" value="1"></div>
+          <div class="editor-field"><label>룰 및 시스템 (복수 선택)</label><div class="editor-tags">
+            <label title="덱빌딩"><input type="checkbox" name="postRules" value="ㄱ" aria-label="덱빌딩">ㄱ</label><label title="블러핑"><input type="checkbox" name="postRules" value="ㄴ" aria-label="블러핑">ㄴ</label><label title="주사위"><input type="checkbox" name="postRules" value="ㄷ" aria-label="주사위">ㄷ</label><label title="타일 배치"><input type="checkbox" name="postRules" value="ㄹ" aria-label="타일 배치">ㄹ</label><label title="자원 관리"><input type="checkbox" name="postRules" value="ㅁ" aria-label="자원 관리">ㅁ</label><label title="스토리 중심"><input type="checkbox" name="postRules" value="ㅂ" aria-label="스토리 중심">ㅂ</label>
+          </div></div>
+          <div class="editor-actions"><button type="button" class="editor-cancel" id="editorCancel">취소</button><button type="submit" class="editor-submit">글 임시 등록하기 ↗</button></div>
+          <p class="editor-note">로그인 없이 작성할 수 있으며, 이 브라우저에 임시 저장됩니다.</p>
+        </aside>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="about-dialog">
+    <div class="modal-top"><strong id="aboutTitle">ABOUT TRPDIA</strong><button type="button" class="modal-close" id="aboutClose" aria-label="안내 닫기">×</button></div>
+    <p>안내 문구를 적을 수 있습니다.</p>
+    <p>원하시는 시날을 찾아보세요. 상세 페이지를 열어 소개와 본문을 읽고 댓글을 확인할 수 있습니다.</p>
+    <p>블라블라 줄간격확인용...</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="login.js" defer></script>
+<script src="supabase-config.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
