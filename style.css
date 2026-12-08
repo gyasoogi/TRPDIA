@@ -316,14 +316,14 @@ main{min-height:calc(100vh - var(--header-h))}
 }
 
 .login-body{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.login-body .header{flex:0 0 var(--header-h)}
+.login-body .header{flex:0 0 var(--header-h);background:var(--paper);color:var(--ink);border-color:var(--line)}
+.login-body .header .brand small{color:#999}
 .login-body .login-page{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.login-body .login-hero{padding:clamp(12px,4vh,58px) var(--gutter) clamp(10px,2.4vh,28px)}
-.login-body .login-hero .eyebrow{margin:0;font-size:clamp(8px,1.4vh,10px)}
-.login-body .login-hero h1{font-size:clamp(28px,min(5vw,7vh),68px);margin:clamp(8px,2vh,22px) 0 clamp(8px,2vh,16px)}
-.login-body .login-hero p:last-child{font-size:clamp(12px,1.8vh,15px);line-height:1.55}
+.login-body .login-hero{gap:0;padding:clamp(12px,4vh,58px) var(--gutter) clamp(10px,2.4vh,28px);background:var(--paper);color:var(--ink)}
+.login-body .login-hero .eyebrow{margin:0;color:#888;font-size:clamp(8px,1.4vh,10px)}
+.login-body .login-hero h1{font-size:clamp(28px,min(5vw,7vh),68px);margin:clamp(12px,2vh,20px) 0 0}
 .login-body .login-content{width:100%;padding:0 24px clamp(14px,3vh,36px)}
-.login-body .login-form{padding-top:clamp(14px,2.5vh,32px)}
+.login-body .login-form{border-top:0;padding-top:clamp(28px,6vh,56px)}
 .login-body .login-field{margin-bottom:clamp(10px,2vh,25px)}
 .login-body .login-field input{margin-top:clamp(4px,1vh,10px);padding:clamp(6px,1.2vh,12px) 0}
 .login-body .login-form .login-btn{margin-top:clamp(6px,1.5vh,12px);padding:clamp(10px,1.8vh,14px) 19px}
@@ -332,7 +332,7 @@ main{min-height:calc(100vh - var(--header-h))}
  .login-body .login-hero{padding-top:8px;padding-bottom:8px}
  .login-body .login-hero p:last-child{display:none}
  .login-body .login-content{padding-bottom:10px}
- .login-body .login-form{padding-top:12px}
+ .login-body .login-form{padding-top:24px}
  .login-body .login-field{margin-bottom:8px}
  .login-body .login-field input{padding:6px 0}
  .login-body .footer{padding:8px var(--gutter)}
@@ -342,7 +342,7 @@ main{min-height:calc(100vh - var(--header-h))}
  .login-body .login-hero{padding:0}
  .login-body .login-hero h1{font-size:26px;margin:6px 0}
  .login-body .login-content{padding-bottom:8px}
- .login-body .login-form{padding-top:8px}
+ .login-body .login-form{padding-top:16px}
  .login-body .login-field{margin-bottom:4px}
  .login-body .login-field input{padding:4px 0}
  .login-body .login-form .login-btn{margin-top:4px;padding:8px 19px}
